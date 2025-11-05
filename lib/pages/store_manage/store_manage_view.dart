@@ -4,14 +4,13 @@ import 'package:get/get.dart';
 import 'store_manage_logic.dart';
 
 class StoreManageView extends GetView<StoreManageLogic> {
-  const StoreManageView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
         child: Obx(
-          () => controller.jast.value
+          () => controller.parker.value
               ? const CircularProgressIndicator(color: Colors.blueAccent)
               : buildError(),
         ),
@@ -26,7 +25,7 @@ class StoreManageView extends GetView<StoreManageLogic> {
         children: [
           IconButton(
             onPressed: () {
-              controller.ekcowyn();
+              controller.zwms();
             },
             icon: const Icon(
               Icons.restart_alt,

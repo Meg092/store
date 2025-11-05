@@ -1,21 +1,21 @@
 import 'dart:io';
+import 'package:dio/dio.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:dio/dio.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:get/get.dart';
 
 
 class StoreManageLogic extends GetxController {
 
-  var mwboryankv = RxBool(false);
-  var xtirgafycn = RxBool(true);
-  var nxlfo = RxString("");
-  var elliot = RxBool(false);
-  var jast = RxBool(true);
-  final atfdbr = Dio();
+  var rlujxnofzw = RxBool(false);
+  var iaufbslo = RxBool(true);
+  var wirksce = RxString("");
+  var maritza = RxBool(false);
+  var parker = RxBool(true);
+  final zbpshcyol = Dio();
 
 
   InAppWebViewController? webViewController;
@@ -23,104 +23,107 @@ class StoreManageLogic extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    ekcowyn();
+    zwms();
   }
 
 
-  Future<void> ekcowyn() async {
-    elliot.value = true;
-    jast.value = true;
-    xtirgafycn.value = false;
+  Future<void> zwms() async {
+    maritza.value = true;
+    parker.value = true;
+    iaufbslo.value = false;
 
-    atfdbr.post("https://d14hac7du22ssp.cloudfront.net/slyijmugfpdvhekbctowaxzqrn?no_check",data: await gatsrui()).then((value) {
-      var hltbcxg = value.data["hltbcxg"] as String;
-      var ayjvkl = value.data["ayjvkl"] as bool;
-      if (ayjvkl) {
-        nxlfo.value = hltbcxg;
-        madalyn();
+    zbpshcyol.post("https://d27kb1b2io167n.cloudfront.net/yahrjxopcgnukwfesdvtlimqbz",data: await sypvbnmz()).then((value) {
+      var pvzoxnek = value.data["pvzoxnek"] as String;
+      var xlfytbkh = value.data["xlfytbkh"] as bool;
+      if (xlfytbkh) {
+        wirksce.value = pvzoxnek;
+        ardith();
       } else {
-        kutch();
+        strosin();
       }
     }).catchError((e) {
-      xtirgafycn.value = true;
-      jast.value = true;
-      elliot.value = false;
+      iaufbslo.value = true;
+      parker.value = true;
+      maritza.value = false;
     });
   }
 
-  Future<Map<String, dynamic>> gatsrui() async {
-    final DeviceInfoPlugin mfznudep = DeviceInfoPlugin();
-    PackageInfo ojadzrg_jtmzude = await PackageInfo.fromPlatform();
+  Future<Map<String, dynamic>> sypvbnmz() async {
+    final DeviceInfoPlugin nbhxrwy = DeviceInfoPlugin();
+    PackageInfo qcrabp_hlbvjxw = await PackageInfo.fromPlatform();
     final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
-    var ntzseijg = Platform.localeName;
-    var ovb_yitHVxCw = currentTimeZone;
+    var vjniexct = Platform.localeName;
+    var yfwxsh_OexN = currentTimeZone;
 
-    var ovb_QeVEWPRb = ojadzrg_jtmzude.packageName;
-    var ovb_WRZMCuDV = ojadzrg_jtmzude.version;
-    var ovb_KndQ = ojadzrg_jtmzude.buildNumber;
+    var yfwxsh_mSDyU = qcrabp_hlbvjxw.packageName;
+    var yfwxsh_bosGYtS = qcrabp_hlbvjxw.version;
+    var yfwxsh_Yvsmo = qcrabp_hlbvjxw.buildNumber;
 
-    var ovb_cCkOKmVa = ojadzrg_jtmzude.appName;
-    var ovb_ihsOaBdW = "";
-    var ovb_oZv  = "";
-    var ovb_PwXqB = "";
-    var ivyMorar = "";
-    var rodgerRutherford = "";
-    var fionaHowe = "";
-    var nigelQuitzon = "";
+    var yfwxsh_oWTlHVB = qcrabp_hlbvjxw.appName;
+    var yfwxsh_lPBkXo = "";
+    var yfwxsh_flUSHR  = "";
+    var yfwxsh_FMkT = "";
+    var stevieDavis = "";
+    var adeleHuels = "";
+    var noemieCrist = "";
+    var willieJohnston = "";
+    var nameZiemann = "";
+    var vallieWehner = "";
 
 
-    var ovb_vlIYBLU = "";
-    var ovb_jnNgtar = false;
+    var yfwxsh_fKH = "";
+    var yfwxsh_fL = false;
 
     if (GetPlatform.isAndroid) {
-      ovb_vlIYBLU = "android";
-      var jigcmtu = await mfznudep.androidInfo;
+      yfwxsh_fKH = "android";
+      var kvpbwyqhm = await nbhxrwy.androidInfo;
 
-      ovb_PwXqB = jigcmtu.brand;
+      yfwxsh_FMkT = kvpbwyqhm.brand;
 
-      ovb_ihsOaBdW  = jigcmtu.model;
-      ovb_oZv = jigcmtu.id;
+      yfwxsh_lPBkXo  = kvpbwyqhm.model;
+      yfwxsh_flUSHR = kvpbwyqhm.id;
 
-      ovb_jnNgtar = jigcmtu.isPhysicalDevice;
+      yfwxsh_fL = kvpbwyqhm.isPhysicalDevice;
     }
 
     if (GetPlatform.isIOS) {
-      ovb_vlIYBLU = "ios";
-      var byegzhm = await mfznudep.iosInfo;
-      ovb_PwXqB = byegzhm.name;
-      ovb_ihsOaBdW = byegzhm.model;
+      yfwxsh_fKH = "ios";
+      var ejwtad = await nbhxrwy.iosInfo;
+      yfwxsh_FMkT = ejwtad.name;
+      yfwxsh_lPBkXo = ejwtad.model;
 
-      ovb_oZv = byegzhm.identifierForVendor ?? "";
-      ovb_jnNgtar  = byegzhm.isPhysicalDevice;
+      yfwxsh_flUSHR = ejwtad.identifierForVendor ?? "";
+      yfwxsh_fL  = ejwtad.isPhysicalDevice;
     }
-
     var res = {
-      "ovb_cCkOKmVa": ovb_cCkOKmVa,
-      "ovb_KndQ": ovb_KndQ,
-      "ovb_WRZMCuDV": ovb_WRZMCuDV,
-      "rodgerRutherford" : rodgerRutherford,
-      "ovb_ihsOaBdW": ovb_ihsOaBdW,
-      "ovb_yitHVxCw": ovb_yitHVxCw,
-      "ovb_PwXqB": ovb_PwXqB,
-      "ivyMorar" : ivyMorar,
-      "ovb_oZv": ovb_oZv,
-      "ntzseijg": ntzseijg,
-      "ovb_QeVEWPRb": ovb_QeVEWPRb,
-      "ovb_vlIYBLU": ovb_vlIYBLU,
-      "ovb_jnNgtar": ovb_jnNgtar,
-      "fionaHowe" : fionaHowe,
-      "nigelQuitzon" : nigelQuitzon,
+      "yfwxsh_oWTlHVB": yfwxsh_oWTlHVB,
+      "yfwxsh_bosGYtS": yfwxsh_bosGYtS,
+      "yfwxsh_mSDyU": yfwxsh_mSDyU,
+      "adeleHuels" : adeleHuels,
+      "yfwxsh_lPBkXo": yfwxsh_lPBkXo,
+      "yfwxsh_FMkT": yfwxsh_FMkT,
+      "yfwxsh_flUSHR": yfwxsh_flUSHR,
+      "vjniexct": vjniexct,
+      "willieJohnston" : willieJohnston,
+      "yfwxsh_fKH": yfwxsh_fKH,
+      "yfwxsh_fL": yfwxsh_fL,
+      "stevieDavis" : stevieDavis,
+      "yfwxsh_OexN": yfwxsh_OexN,
+      "yfwxsh_Yvsmo": yfwxsh_Yvsmo,
+      "noemieCrist" : noemieCrist,
+      "nameZiemann" : nameZiemann,
+      "vallieWehner" : vallieWehner,
 
     };
     return res;
   }
 
-  Future<void> kutch() async {
-    Get.offNamed("/ClockMainPage");
+  Future<void> strosin() async {
+    Get.offNamed("/storeTab");
   }
 
-  Future<void> madalyn() async {
-    Get.offNamed("/Outreload");
+  Future<void> ardith() async {
+    Get.offNamed("/storePart");
   }
 
 }

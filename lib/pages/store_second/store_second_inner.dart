@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import '../store_manage/store_manage_logic.dart';
 import 'package:flutter/material.dart';
 
-class TimeOutReload extends GetView<StoreManageLogic> {
+class StoreSecondInner extends GetView<StoreManageLogic> {
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class TimeOutReload extends GetView<StoreManageLogic> {
         body: SafeArea(
           child: InAppWebView(
             initialUrlRequest: URLRequest(
-              url: WebUri.uri(Uri.parse(controller.nxlfo.value)),
+              url: WebUri.uri(Uri.parse(controller.wirksce.value)),
             ),
             initialSettings: InAppWebViewSettings(
               cacheEnabled: true,

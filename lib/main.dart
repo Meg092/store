@@ -7,7 +7,10 @@ import 'package:my_store/pages/store_details/store_details_binding.dart';
 import 'package:my_store/pages/store_details/store_details_view.dart';
 import 'package:my_store/pages/store_first/store_first_binding.dart';
 import 'package:my_store/pages/store_first/store_first_view.dart';
+import 'package:my_store/pages/store_manage/store_manage_binding.dart';
+import 'package:my_store/pages/store_manage/store_manage_view.dart';
 import 'package:my_store/pages/store_second/store_second_binding.dart';
+import 'package:my_store/pages/store_second/store_second_inner.dart';
 import 'package:my_store/pages/store_second/store_second_view.dart';
 import 'package:my_store/pages/store_tab/store_tab_binding.dart';
 import 'package:my_store/pages/store_tab/store_tab_view.dart';
@@ -36,7 +39,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       getPages: Store,
-      initialRoute: '/storeTab',
+      initialRoute: '/',
       theme: ThemeData(
         useMaterial3: true,
         primaryColor: primaryColor,
@@ -74,9 +77,11 @@ class MyApp extends StatelessWidget {
   }
 }
 List<GetPage<dynamic>> Store = [
+  GetPage(name: '/', page: () => StoreManageView(), binding: StoreManageBinding()),
   GetPage(name: '/storeTab', page: () => StoreTabPage(), binding: StoreTabBinding()),
   GetPage(name: '/storeFirst', page: () => StoreFirstPage(), binding: StoreFirstBinding()),
   GetPage(name: '/storeSecond', page: () => StoreSecondPage(), binding: StoreSecondBinding()),
+  GetPage(name: '/storePart', page: () => StoreSecondInner()),
   GetPage(name: '/storeAdd', page: () => StoreAddPage(), binding: StoreAddBinding()),
   GetPage(name: '/storeDetails', page: () => StoreDetailsPage(), binding: StoreDetailsBinding()),
 ];
